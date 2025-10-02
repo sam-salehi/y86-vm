@@ -1,0 +1,16 @@
+
+=== Y86 Assembler Benchmark Results === Before Parralelizing
+Date Time | Test Name | Size | Time (ns) | Time (μs)
+---
+2025-10-02 17:44:41 | program_size | 10 instructions | 1010.33 ns | 1.01 μs
+2025-10-02 17:44:51 | program_size | 100 instructions | 10227.15 ns | 10.23 μs
+2025-10-02 17:45:02 | program_size | 1000 instructions | 90252.13 ns | 90.25 μs
+2025-10-02 17:45:16 | program_size | 10000 instructions | 856105.48 ns | 856.11 μs
+2025-10-02 17:48:49 | compile | sequential | 100 instr | 10106.63 ns/call | 10.11 μs/call
+2025-10-02 17:48:49 | compile | parallel | 100 instr | 40321.22 ns/call | 40.32 μs/call
+2025-10-02 17:49:19 | compile | sequential | 1000 instr | 94192.35 ns/call | 94.19 μs/call
+2025-10-02 17:49:19 | compile | parallel | 1000 instr | 127822.33 ns/call | 127.82 μs/call
+2025-10-02 17:49:49 | compile | sequential | 5000 instr | 443704.77 ns/call | 443.70 μs/call
+2025-10-02 17:49:49 | compile | parallel | 5000 instr | 394527.30 ns/call | 394.53 μs/call
+2025-10-02 17:50:24 | compile | sequential | 10000 instr | 890421.21 ns/call | 890.42 μs/call
+2025-10-02 17:50:25 | compile | parallel | 10000 instr | 714291.64 ns/call | 714.29 μs/call

@@ -1,0 +1,10 @@
+[package]
+name = "y86-vm"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = [
+    "vm-core",
+    "vm-wasm"
+]
