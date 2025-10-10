@@ -6,4 +6,3 @@ pub struct Instr {
     pub rB: Option<RegId>,
     pub valC: Option<i64>,
 }
-

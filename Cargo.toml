@@ -8,3 +8,6 @@ members = [
     "vm-core",
     "vm-wasm"
 ]
+
+[dependencies]
+vm-core = { path = "vm-core" }

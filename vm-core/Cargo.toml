@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 rayon = "1.10"
+itertools = "0.12"
 
 [dev-dependencies]
 criterion = "0.5"

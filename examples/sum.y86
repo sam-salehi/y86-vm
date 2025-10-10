@@ -1,0 +1,18 @@
+# Sample Y86 program: sum 1..10 into %rcx and halt
+
+.pos 0
+irmovq $1, %rax        # i = 1
+irmovq $10, %rbx       # n = 10
+irmovq $0, %rcx        # sum = 0
+irmovq $1, %rdx        # one = 1
+
+loop:
+addq %rax, %rcx        # sum += i
+addq %rdx, %rax        # i += 1
+rrmovq %rax, %rsi      # rsi = i
+subq %rbx, %rsi        # rsi = i - n (sets CC)
+jle $loop              # if i <= n, continue
+
+halt
+
+

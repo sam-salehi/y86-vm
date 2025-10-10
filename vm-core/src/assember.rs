@@ -1,33 +1,23 @@
-//! Y86-64 Assembler
-//! 
-//! This module provides functionality to assemble Y86-64 assembly code into bytecode.
-//! It supports all Y86-64 instructions and directives like `.pos` and `.quad`.
-//!
-//! # Example
-//! 
-//! ```
-//! use vm_core::assember::{compile, compile_to_memory};
-//! 
-//! // Compile to hex string
-//! let code = "irmovq $42, $rax\nhalt";
-//! let bytecode = compile(code.to_string());
-//! 
-//! // Compile to memory state with entry point
-//! let memory = compile_to_memory(code.to_string());
-//! println!("Entry point: 0x{:X}", memory.entry_point);
-//! ```
+use std::fs;
 
-mod register;
+mod compiler;
+mod labels;
+mod memory;
 mod opcode;
 mod parser;
-mod memory;
-mod labels;
-mod compiler;
+mod register;
 
 #[cfg(test)]
 mod tests;
 
 // Re-export public API
-pub use memory::{MemoryState, MemorySegment, AssembledProgram};
-pub use compiler::{compile, compile_to_memory, compile_parallel};
+pub use compiler::{compile, compile_parallel, compile_to_memory};
+pub use memory::{AssembledProgram, MemorySegment, MemoryState};
 
+pub fn compilte_y86(path: String) -> Result<MemoryState, Box<dyn std::error::Error>> {
+    // TODO: Compiltes txt file.
+    let y86_content = fs::read_to_string(path)?;
+
+    let state = compile_to_memory(y86_content);
+    Ok(state)
+}
